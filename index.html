@@ -46,6 +46,19 @@ footer{border-top:1px solid var(--rule);margin-top:70px;padding-top:16px;font-si
 footer p+p{margin-top:8px}
 a{color:var(--accent)}
 @media(max-width:640px){.grid{grid-template-columns:1fr 1fr}.grid div:nth-child(2){border-right:0}.grid div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.two{grid-template-columns:1fr}}
+.calc{background:var(--card);border:1px solid var(--rule);padding:22px 20px}
+.calc .in{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.calc label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:600}
+.calc input{width:100%;margin-top:6px;background:var(--bg);color:var(--fg);border:1px solid var(--rule);padding:12px 10px;font:600 18px "Inter Tight",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.calc input:focus{outline:0;border-color:var(--accent)}
+.calc .out{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);margin-top:18px}
+.calc .out div{padding:14px 12px;border-right:1px solid var(--rule)}
+.calc .out div:last-child{border-right:0}
+.calc .out b{display:block;font-size:clamp(22px,4vw,30px);font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.calc .out span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:600}
+#verdict{margin-top:16px;font-size:18px;color:#d6d6d2}
+#verdict b{color:var(--accent)}
+@media(max-width:640px){.calc .in{grid-template-columns:1fr 1fr}.calc .out{grid-template-columns:1fr 1fr}.calc .out div:nth-child(2){border-right:0}.calc .out div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
 </style>
 </head>
 <body>
@@ -68,9 +81,30 @@ a{color:var(--accent)}
 <ol class="steps">
   <li><i>01</i><span><b>You say what you can run.</b> Trade, towns, size, and how much you can put down.</span></li>
   <li><i>02</i><span><b>We contact owners directly.</b> Shops open 20 years or more, in your trade and area, most with no broker and no listing.</span></li>
-  <li><i>03</i><span><b>You get the ones who say yes.</b> Each comes with what the owner told us, what we could verify, and a first-pass loan model.</span></li>
+  <li><i>03</i><span><b>You get the ones who say yes.</b> Each comes with what the owner told us, what we could verify, and a first-pass loan model like the one below.</span></li>
   <li><i>04</i><span><b>We bring the lender.</b> Introductions to SBA lenders who already know the deal, so you are not starting cold.</span></li>
 </ol>
+
+<h2>Run the <span>numbers</span></h2>
+<p class="body">The first pass we do on every business. Put in any asking price and cash flow and see if it can carry an SBA loan and pay you.</p>
+<div class="calc">
+  <div class="in">
+    <label>Asking price<input id="cP" inputmode="numeric" value="325000"></label>
+    <label>Cash flow a year<input id="cC" inputmode="numeric" value="210000"></label>
+    <label>Your pay a year<input id="cS" inputmode="numeric" value="90000"></label>
+    <label>Down payment %<input id="cD" inputmode="decimal" value="10"></label>
+    <label>Interest rate %<input id="cR" inputmode="decimal" value="10.5"></label>
+    <label>Years<input id="cY" inputmode="numeric" value="10"></label>
+  </div>
+  <div class="out">
+    <div><b id="oD">$0</b><span>Cash down</span></div>
+    <div><b id="oM">$0</b><span>Loan payment a month</span></div>
+    <div><b id="oL">$0</b><span>Left a year after pay and loan</span></div>
+    <div><b id="oX">0</b><span>Coverage</span></div>
+  </div>
+  <p id="verdict"></p>
+</div>
+<p class="asof">A rough first pass, not a loan offer. The rate here is an example: your lender sets the real rate, fees and terms. Coverage is cash flow after your pay, divided by the loan payments. Many SBA lenders look for 1.25 or more.</p>
 
 <h2>What it <span>costs</span></h2>
 <div class="two">
@@ -115,6 +149,14 @@ document.getElementById("n2").textContent = NO.ownersOpen;
 document.getElementById("n3").textContent = NO.buyers;
 document.getElementById("n4").textContent = NO.lenderCalls;
 document.getElementById("asof").textContent = NO.asOf;
+const $=id=>document.getElementById(id), num=id=>parseFloat(String($(id).value).replace(/[^0-9.]/g,""))||0, usd=n=>(n<0?"-":"")+"$"+Math.abs(Math.round(n)).toLocaleString("en-US");
+function calc(){
+  const P=num("cP"),C=num("cC"),S=num("cS"),D=Math.min(num("cD"),100)/100,R=num("cR")/100/12,N=Math.max(1,num("cY"))*12;
+  const loan=P*(1-D), pay=loan<=0?0:(R>0?loan*R/(1-Math.pow(1+R,-N)):loan/N), yr=pay*12, left=C-S-yr, cov=yr>0?(C-S)/yr:0;
+  $("oD").textContent=usd(P*D); $("oM").textContent=usd(pay); $("oL").textContent=usd(left); $("oX").textContent=yr>0?cov.toFixed(2):"n/a";
+  $("verdict").innerHTML=!P||!C?"Enter a price and a cash flow.":yr<=0?"No loan needed at this down payment.":cov>=1.25?"<b>Worth a lender call.</b> After paying you, the business covers its loan "+cov.toFixed(2)+" times over.":cov>=1?"<b>Tight.</b> It covers the loan "+cov.toFixed(2)+" times, under the 1.25 many lenders want. A lower price, more down or seller financing could fix it.":"<b>Does not carry the loan.</b> After your pay there is not enough left to make the payments at this price.";
+}
+for(const id of ["cP","cC","cS","cD","cR","cY"]) $(id).addEventListener("input",calc); calc();
 </script>
 </body>
 </html>
