@@ -186,7 +186,7 @@ a{color:var(--fg)}
 </footer>
 <script>
 // One place to change contact details and the live numbers.
-const NO = { email: "ethan.g.beirne@gmail.com", asOf: "December 13, 2026", contacted: 504, ownersOpen: 1, buyers: 2, lenderCalls: 1 };
+const NO = { email: "ethan@heirli.com", asOf: "December 13, 2026", contacted: 504, ownersOpen: 1, buyers: 2, lenderCalls: 1 };
 const mail = NO.email ? "mailto:" + NO.email + "?subject=heir" : "#";
 for (const id of ["cta1", "cta2"]) { const a = document.getElementById(id); a.href = mail; a.hidden = !NO.email; }
 document.getElementById("contact").textContent = NO.email || "";
