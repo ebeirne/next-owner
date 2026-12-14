@@ -3,87 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Next Owner: buy a Long Island trade business that was never listed</title>
-<meta name="description" content="Next Owner finds Long Island trade businesses whose owners are ready to retire, and brings them to buyers before they reach a broker.">
+<title>heir: how main street changes hands</title>
+<meta name="description" content="heir is a private marketplace where retiring owners of Long Island trade businesses meet the buyer who will take over. Owners stay private until they approve a buyer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800;900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b0b;--fg:#f4f4f2;--dim:#8b8b88;--rule:#2a2a28;--accent:#c8a2ff;--card:#151514}
+:root{--bg:#FAFAF7;--fg:#111111;--sub:#55554F;--label:#8A8A85;--faint:#9A9A94;--rule:#E4E4DE}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--fg);font-family:"Inter Tight",system-ui,sans-serif;max-width:880px;margin:0 auto;padding:22px 22px 60px;line-height:1.5}
-header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--fg);padding-bottom:10px}
-.logo{font-weight:900;letter-spacing:.1em;font-size:15px}
-.tag{font-family:"Instrument Serif",serif;font-style:italic;color:var(--dim);font-size:17px}
-h1{font-size:clamp(40px,9vw,78px);line-height:.94;font-weight:900;letter-spacing:-.04em;margin:44px 0 20px}
-h1 span,h2 span{color:var(--accent)}
-h2{font-size:clamp(26px,5vw,38px);line-height:1;font-weight:800;letter-spacing:-.03em;margin:64px 0 18px}
-.lede{font-size:21px;color:#d6d6d2;max-width:640px}
-.cta{display:inline-block;background:var(--accent);color:var(--bg);font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:15px;padding:18px 26px;text-decoration:none;margin-top:26px}
-.cta:hover{background:#d8bcff}
+body{background:var(--bg);color:var(--fg);font-family:"M PLUS Rounded 1c",system-ui,sans-serif;font-weight:400;max-width:860px;margin:0 auto;padding:28px 24px 80px;line-height:1.6;text-transform:lowercase;-webkit-font-smoothing:antialiased}
+.n,.n *,input{text-transform:none}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-weight:700;font-size:16px;letter-spacing:-.01em}
+.pill{display:inline-block;border:1px solid var(--rule);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--sub)}
+h1{font-size:clamp(40px,8vw,72px);line-height:1.04;font-weight:500;letter-spacing:-.03em;margin:96px 0 28px}
+h1 span,h2 span{color:var(--faint)}
+h2{font-size:clamp(26px,4.4vw,36px);line-height:1.1;font-weight:500;letter-spacing:-.03em;margin:110px 0 22px}
+.lede{font-size:19px;color:var(--sub);max-width:620px}
+.lede+.lede{margin-top:14px}
+.cta{display:inline-block;background:var(--fg);color:var(--bg);font-weight:500;font-size:16px;padding:14px 26px;border-radius:999px;text-decoration:none;margin-top:34px}
+.cta:hover{background:#333330}
 .cta[hidden]{display:none}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);margin-top:18px}
-.grid div{padding:18px 16px;border-right:1px solid var(--rule)}
-.grid div:last-child{border-right:0}
-.grid b{display:block;font-size:clamp(34px,6vw,52px);font-weight:900;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.grid div:first-child b{color:var(--accent)}
-.grid span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:600}
-.asof{color:var(--dim);font-size:14px;margin-top:10px}
+.cta.ghost{background:transparent;color:var(--fg);border:1px solid var(--rule)}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.side{border:1px solid var(--rule);border-radius:24px;padding:26px 24px;background:#fff}
+.side.mid{border-color:var(--fg)}
+.side .who{font-size:14px;color:var(--label)}
+.side h3{font-size:24px;font-weight:500;letter-spacing:-.02em;margin:6px 0 16px}
+.side li{padding:9px 0;border-top:1px solid var(--rule);color:var(--sub);font-size:15px}
+.side .price{margin-top:14px;font-size:14px;color:var(--label)}
+.dark{background:var(--fg);color:var(--bg);border-radius:24px;padding:30px 28px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.grid b{display:block;font-size:clamp(36px,6vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.grid span{display:block;margin-top:10px;font-size:14px;color:#B8B8B2;line-height:1.4}
+.asof{color:var(--label);font-size:14px;margin-top:14px}
 ol,ul{list-style:none}
-.steps li{display:grid;grid-template-columns:54px 1fr;gap:6px;padding:18px 0;border-bottom:1px solid var(--rule);font-size:18px;color:#d6d6d2}
-.steps li b{color:var(--fg)}
-.steps i{font-style:normal;font-weight:900;color:var(--accent);font-size:15px;letter-spacing:.1em;padding-top:3px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:var(--card);border:1px solid var(--rule);padding:22px 20px}
-.card.on{border-color:var(--accent)}
-.card h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:10px}
-.card .big{font-size:44px;font-weight:900;letter-spacing:-.04em;line-height:1}
-.card .big small{font-size:16px;font-weight:400;color:var(--dim);letter-spacing:0}
-.card li{padding:9px 0;border-bottom:1px solid var(--rule);color:#d6d6d2}
-.card li:last-child{border-bottom:0}
-.card ul{margin-top:14px}
-p.body{font-size:18px;color:#d6d6d2;max-width:660px;margin-bottom:14px}
-footer{border-top:1px solid var(--rule);margin-top:70px;padding-top:16px;font-size:13px;color:var(--dim)}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:6px;padding:22px 0;border-top:1px solid var(--rule);font-size:17px;color:var(--sub)}
+.steps li:last-child{border-bottom:1px solid var(--rule)}
+.steps li b{color:var(--fg);font-weight:500}
+.steps i{font-style:normal;color:var(--faint);font-size:15px;padding-top:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{border:1px solid var(--rule);border-radius:24px;padding:28px 26px;background:#fff}
+.card h3{font-size:14px;font-weight:500;color:var(--label);margin-bottom:14px}
+.card .big{font-size:44px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.card .big small{font-size:16px;font-weight:400;color:var(--label);letter-spacing:0}
+.card li{padding:10px 0;border-top:1px solid var(--rule);color:var(--sub);font-size:16px}
+.card ul{margin-top:20px}
+p.body{font-size:17px;color:var(--sub);max-width:640px;margin-bottom:14px}
+footer{border-top:1px solid var(--rule);margin-top:110px;padding-top:20px;font-size:13px;color:var(--label)}
 footer p+p{margin-top:8px}
-a{color:var(--accent)}
-@media(max-width:640px){.grid{grid-template-columns:1fr 1fr}.grid div:nth-child(2){border-right:0}.grid div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.two{grid-template-columns:1fr}}
-.calc{background:var(--card);border:1px solid var(--rule);padding:22px 20px}
-.calc .in{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.calc label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:600}
-.calc input{width:100%;margin-top:6px;background:var(--bg);color:var(--fg);border:1px solid var(--rule);padding:12px 10px;font:600 18px "Inter Tight",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.calc input:focus{outline:0;border-color:var(--accent)}
-.calc .out{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);margin-top:18px}
-.calc .out div{padding:14px 12px;border-right:1px solid var(--rule)}
-.calc .out div:last-child{border-right:0}
-.calc .out b{display:block;font-size:clamp(22px,4vw,30px);font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.calc .out span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:600}
-#verdict{margin-top:16px;font-size:18px;color:#d6d6d2}
-#verdict b{color:var(--accent)}
-@media(max-width:640px){.calc .in{grid-template-columns:1fr 1fr}.calc .out{grid-template-columns:1fr 1fr}.calc .out div:nth-child(2){border-right:0}.calc .out div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+a{color:var(--fg)}
+.calc{border:1px solid var(--rule);border-radius:24px;padding:28px 26px;background:#fff}
+.calc .in{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.calc label{display:block;font-size:13px;color:var(--label)}
+.calc input{width:100%;margin-top:6px;background:var(--bg);color:var(--fg);border:1px solid var(--rule);border-radius:999px;padding:11px 16px;font:500 17px "M PLUS Rounded 1c",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.calc input:focus{outline:0;border-color:var(--fg)}
+.calc .out{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px;padding-top:22px;border-top:1px solid var(--rule)}
+.calc .out b{display:block;font-size:clamp(22px,4vw,30px);font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.calc .out span{display:block;margin-top:4px;font-size:13px;color:var(--label)}
+#verdict{margin-top:20px;font-size:17px;color:var(--sub)}
+#verdict b{color:var(--fg);font-weight:500}
+@media(max-width:640px){h1{margin-top:64px}h2{margin-top:84px}.grid{grid-template-columns:1fr 1fr;row-gap:28px}.two,.three{grid-template-columns:1fr}.calc .in{grid-template-columns:1fr 1fr}.calc .out{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header><div class="logo">NEXT OWNER</div><div class="tag">Long Island trade businesses, before they are listed</div></header>
+<header><div class="logo">heir</div><div class="pill">a private marketplace, starting on long island</div></header>
 
-<h1>The best businesses to buy are <span>never listed.</span></h1>
-<p class="lede">Thousands of Long Island trade owners are near retirement with nobody lined up to take over. Next Owner finds them, asks if they would sell, and brings the ones who say yes to a buyer who can run the business.</p>
-<p class="lede">One person and software doing the sourcing work of a deal team. Not a licensed broker.</p>
-<a class="cta" id="cta1" href="#">Get the owner feed</a>
+<h1>how main street <span>changes hands.</span></h1>
+<p class="lede">heir is a private marketplace where retiring owners meet their heir.</p>
+<p class="lede">Thousands of Long Island trade owners are near retirement with nobody lined up to take over. Most will never list. We write to them, and the ones who say yes meet a buyer who can run the business. Not an open listing site: owners stay private.</p>
+<a class="cta" id="cta1" href="#">Become the heir</a>
 
-<h2>The work so far</h2>
-<div class="grid">
-  <div><b id="n1">504</b><span>People contacted</span></div>
-  <div><b id="n2">1</b><span>Unlisted owner open to selling</span></div>
-  <div><b id="n3">2</b><span>Buyers reviewing a deal</span></div>
-  <div><b id="n4">1</b><span>SBA lender call booked</span></div>
+<h2>Two sides, <span>one quiet match</span></h2>
+<div class="three">
+  <div class="side">
+    <div class="who">Owners</div>
+    <h3>Find your heir</h3>
+    <ul>
+      <li>Free for owners</li>
+      <li>Answer one letter, take a short call</li>
+      <li>Your name and business stay hidden until you approve a buyer</li>
+    </ul>
+  </div>
+  <div class="side mid">
+    <div class="who">heir, the software</div>
+    <h3>Does the legwork</h3>
+    <ul>
+      <li>Finds owners from public records</li>
+      <li>Writes a letter to each one</li>
+      <li>Sorts the replies</li>
+      <li>Builds a one-page brief with SBA loan math</li>
+    </ul>
+  </div>
+  <div class="side">
+    <div class="who">Buyers</div>
+    <h3>Become the heir</h3>
+    <ul>
+      <li>A feed of off-market owners who said yes</li>
+      <li>Request an intro to any of them</li>
+      <li>A person vets you and makes the intro</li>
+    </ul>
+    <div class="price"><span class="n">$500</span> a month, founding rate</div>
+  </div>
+</div>
+<p class="asof">One person and software doing the sourcing work of a deal team. Not a licensed broker.</p>
+
+<h2>The work <span>so far</span></h2>
+<div class="dark">
+  <div class="grid">
+    <div><b class="n" id="n1">504</b><span>People contacted</span></div>
+    <div><b class="n" id="n2">1</b><span>Unlisted owner open to selling</span></div>
+    <div><b class="n" id="n3">2</b><span>Buyers reviewing a deal</span></div>
+    <div><b class="n" id="n4">1</b><span>SBA lender call booked</span></div>
+  </div>
 </div>
 <p class="asof">Counted by hand from the outreach log. As of <span id="asof">December 13, 2026</span>. No deal has closed yet.</p>
 
-<h2>How it works</h2>
+<h2>How it <span>works</span></h2>
 <ol class="steps">
-  <li><i>01</i><span><b>You say what you can run.</b> Trade, towns, size, and how much you can put down.</span></li>
-  <li><i>02</i><span><b>We contact owners directly.</b> Shops open 20 years or more, in your trade and area, most with no broker and no listing.</span></li>
-  <li><i>03</i><span><b>You get the ones who say yes.</b> Each comes with what the owner told us, what we could verify, and a first-pass loan model like the one below.</span></li>
-  <li><i>04</i><span><b>We bring the lender.</b> Introductions to SBA lenders who already know the deal, so you are not starting cold.</span></li>
+  <li><i>01</i><span><b>Buyers say what they can run.</b> Trade, towns, size, and how much they can put down.</span></li>
+  <li><i>02</i><span><b>We write to owners directly.</b> Shops open 20 years or more, most with no broker and no listing.</span></li>
+  <li><i>03</i><span><b>Owners who say yes go in the feed, unnamed.</b> Each comes with what the owner told us, what we could verify, and a first-pass loan model like the one below.</span></li>
+  <li><i>04</i><span><b>A buyer asks for an intro.</b> A person checks the buyer first. The owner sees who it is and decides.</span></li>
+  <li><i>05</i><span><b>We bring the lender.</b> Introductions to SBA lenders who already know the deal, so nobody starts cold.</span></li>
 </ol>
 
 <h2>Run the <span>numbers</span></h2>
@@ -98,30 +140,31 @@ a{color:var(--accent)}
     <label>Years<input id="cY" inputmode="numeric" value="10"></label>
   </div>
   <div class="out">
-    <div><b id="oD">$0</b><span>Cash down</span></div>
-    <div><b id="oM">$0</b><span>Loan payment a month</span></div>
-    <div><b id="oL">$0</b><span>Left a year after pay and loan</span></div>
-    <div><b id="oX">0</b><span>Coverage</span></div>
+    <div><b class="n" id="oD">$0</b><span>Cash down</span></div>
+    <div><b class="n" id="oM">$0</b><span>Loan payment a month</span></div>
+    <div><b class="n" id="oL">$0</b><span>Left a year after pay and loan</span></div>
+    <div><b class="n" id="oX">0</b><span>Coverage</span></div>
   </div>
   <p id="verdict"></p>
 </div>
 <p class="asof">A rough first pass, not a loan offer. The rate here is an example: your lender sets the real rate, fees and terms. Coverage is cash flow after your pay, divided by the loan payments. Many SBA lenders look for 1.25 or more.</p>
 
 <h2>What it <span>costs</span></h2>
+<p class="body">Owners pay nothing.</p>
 <div class="two">
-  <div class="card on">
-    <h3>Owner feed</h3>
-    <div class="big">$500 <small>a month</small></div>
+  <div class="card">
+    <h3>Buyers: the owner feed</h3>
+    <div class="big"><span class="n">$500</span> <small>a month</small></div>
     <ul>
-      <li>Founding rate for the first three buyers. $1,000 a month after that.</li>
-      <li>Direct outreach to owners in your trade and towns, every week</li>
-      <li>A written brief on every owner who agrees to talk</li>
+      <li>Founding rate for the first three buyers. <span class="n">$1,000</span> a month after that.</li>
+      <li>Off-market owners in your trade and towns who said yes</li>
+      <li>A one-page brief on each, owner unnamed until they approve you</li>
       <li>Loan model and lender introductions</li>
       <li>Cancel any month. Written agreement first.</li>
     </ul>
   </div>
   <div class="card">
-    <h3>At closing</h3>
+    <h3>Buyers: at closing</h3>
     <div class="big">Agreed <small>in writing, up front</small></div>
     <ul>
       <li>A success fee only if you buy a business we brought you</li>
@@ -131,19 +174,19 @@ a{color:var(--accent)}
   </div>
 </div>
 
-<h2>Who runs it</h2>
-<p class="body">Ethan Beirne, on Long Island. I work on the buyer's side. I use software to do the research and outreach a broker would not bother with on a business this size, and I make the calls myself.</p>
+<h2>Who <span>runs it</span></h2>
+<p class="body">Ethan Beirne, on Long Island. I vet every buyer before an owner hears their name. I use software to do the research and outreach a broker would not bother with on a business this size, and I make the calls myself.</p>
 <p class="body">To be upfront: I am not a licensed real estate broker. I do not handle leases or property sales, and I am not a lender, lawyer or accountant. You will want your own attorney before you sign anything.</p>
-<a class="cta" id="cta2" href="#">Talk to Ethan</a>
+<a class="cta ghost" id="cta2" href="#">Talk to Ethan</a>
 
 <footer>
-  <p>Next Owner is a research and introduction service. It does not negotiate on your behalf, give legal, tax or lending advice, or guarantee that any business will be available, financeable or profitable.</p>
+  <p>heir is a research and introduction service. It does not negotiate on your behalf, give legal, tax or lending advice, or guarantee that any business will be available, financeable or profitable.</p>
   <p id="contact"></p>
 </footer>
 <script>
 // One place to change contact details and the live numbers.
 const NO = { email: "ethan.g.beirne@gmail.com", asOf: "December 13, 2026", contacted: 504, ownersOpen: 1, buyers: 2, lenderCalls: 1 };
-const mail = NO.email ? "mailto:" + NO.email + "?subject=Next%20Owner" : "#";
+const mail = NO.email ? "mailto:" + NO.email + "?subject=heir" : "#";
 for (const id of ["cta1", "cta2"]) { const a = document.getElementById(id); a.href = mail; a.hidden = !NO.email; }
 document.getElementById("contact").textContent = NO.email || "";
 document.getElementById("n1").textContent = NO.contacted;
@@ -156,7 +199,7 @@ function calc(){
   const P=num("cP"),C=num("cC"),S=num("cS"),D=Math.min(num("cD"),100)/100,R=num("cR")/100/12,N=Math.max(1,num("cY"))*12;
   const loan=P*(1-D), pay=loan<=0?0:(R>0?loan*R/(1-Math.pow(1+R,-N)):loan/N), yr=pay*12, left=C-S-yr, cov=yr>0?(C-S)/yr:0;
   $("oD").textContent=usd(P*D); $("oM").textContent=usd(pay); $("oL").textContent=usd(left); $("oX").textContent=yr>0?cov.toFixed(2):"n/a";
-  $("verdict").innerHTML=!P||!C?"Enter a price and a cash flow.":yr<=0?"No loan needed at this down payment.":cov>=1.25?"<b>Worth a lender call.</b> After paying you, the business covers its loan "+cov.toFixed(2)+" times over.":cov>=1?"<b>Tight.</b> It covers the loan "+cov.toFixed(2)+" times, under the 1.25 many lenders want. A lower price, more down or seller financing could fix it.":"<b>Does not carry the loan.</b> After your pay there is not enough left to make the payments at this price.";
+  $("verdict").innerHTML=!P||!C?"Enter a price and a cash flow.":yr<=0?"No loan needed at this down payment.":cov>=1.25?"<b>Worth a lender call.</b> After paying you, the business covers its loan <span class=\"n\">"+cov.toFixed(2)+"</span> times over.":cov>=1?"<b>Tight.</b> It covers the loan <span class=\"n\">"+cov.toFixed(2)+"</span> times, under the 1.25 many lenders want. A lower price, more down or seller financing could fix it.":"<b>Does not carry the loan.</b> After your pay there is not enough left to make the payments at this price.";
 }
 for(const id of ["cP","cC","cS","cD","cR","cY"]) $(id).addEventListener("input",calc); calc();
 </script>
